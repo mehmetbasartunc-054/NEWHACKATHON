@@ -2,6 +2,7 @@ import { AmbientBackground } from "@/components/ambient-background"
 import { VibeHeader } from "@/components/vibe-header"
 import { VibeInput } from "@/components/vibe-input"
 import { ProductGrid } from "@/components/product-grid"
+import Link from "next/link"
 
 export default function VibeCartPage() {
   return (
@@ -24,6 +25,20 @@ export default function VibeCartPage() {
           </p>
           
           <VibeInput />
+
+          {/* Satıcı Yönlendirme Alanı */}
+          <div className="mt-8 flex flex-col items-center gap-4">
+            <p className="text-[oklch(0.55_0_0)] text-sm">
+              Kendi vibe&apos;ınızı mı satmak istiyorsunuz?
+            </p>
+            <Link 
+              href="/auth/login/seller"
+              className="group relative px-6 py-3 rounded-full bg-[oklch(0.15_0.02_280_/_0.5)] border border-[oklch(0.25_0.03_280_/_0.5)] text-[oklch(0.95_0_0)] hover:border-[oklch(0.65_0.25_295_/_0.5)] transition-all duration-300 flex items-center gap-2"
+            >
+              <span className="text-sm font-medium">Satıcı Paneline Git</span>
+              <div className="w-2 h-2 rounded-full bg-[oklch(0.65_0.25_295)] shadow-[0_0_8px_oklch(0.65_0.25_295)] group-hover:scale-125 transition-transform" />
+            </Link>
+          </div>
         </section>
         
         {/* Product grid */}
